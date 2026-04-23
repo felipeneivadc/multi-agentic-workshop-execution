@@ -348,6 +348,11 @@ paket-files/
 #tools/**
 #!tools/packages.config
 
+# Local settings with secrets (do not commit)
+appsettings.Development.json
+appsettings.local.json
+**/secrets.json
+
 # Tabs Studio
 *.tss
 

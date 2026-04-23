@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Encurta o caminho intermediário para evitar MAX_PATH (260 chars) no Windows -->
+    <BaseIntermediateOutputPath>C:\tmp\fx-obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

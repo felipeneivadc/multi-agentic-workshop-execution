@@ -267,12 +267,22 @@ if ($LASTEXITCODE -ne 0) {
 # Criar zip para implantação
 # FIX: Compress-Archive no PowerShell 7 no Linux exclui diretórios ocultos (dotfiles)
 # como .azurefunctions, que o Flex Consumption valida como obrigatório.
-# Usa-se o comando zip do sistema, que com '.' inclui todos os arquivos sem exceção.
-$zipPath = "/tmp/fxcontosoretail-publish.zip"
+# No Windows usa-se [System.IO.Compression]; no Linux usa-se zip nativo.
+if ($IsWindows) {
+    $zipPath = Join-Path $env:TEMP "fxcontosoretail-publish.zip"
+} else {
+    $zipPath = "/tmp/fxcontosoretail-publish.zip"
+}
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
-Push-Location $publishDir
-& zip -r $zipPath . | Out-Null
-Pop-Location
+
+if ($IsWindows) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::CreateFromDirectory($publishDir, $zipPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+} else {
+    Push-Location $publishDir
+    & zip -r $zipPath . | Out-Null
+    Pop-Location
+}
 
 # Aguardar o endpoint SCM estar disponível
 # Nota: no Cloud Shell (Linux) usa-se [System.Net.Dns] pois Resolve-DnsName não está disponível.
