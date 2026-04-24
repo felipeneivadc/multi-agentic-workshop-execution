@@ -1,0 +1,19 @@
+mcs.metadata:
+  componentName: Anders
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: AgentId
+    value: Anders
+
+modelDisplayName: Anders
+modelDescription: Anders vai receber a lista completa de pedidos retornados pelo Mark para gerar um relatório
+action:
+  kind: InvokeExternalAgentTaskAction
+  connectionReference: mmap_Bill.shared_azureagentservice.3e66970e5c2446b4884954c5263e4668
+  connectionProperties:
+    mode: Invoker
+
+  operationDetails:
+    kind: ActivityProtocolMetadata
+    operationId: SendActivity

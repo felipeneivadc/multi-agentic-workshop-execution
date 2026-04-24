@@ -1,0 +1,11 @@
+mcs.metadata:
+  componentName: Charlie
+  description: Ajuda os usuários a responder perguntas sobre produtos usando conteúdo do SharePoint e a realizar comparações de mercado ou concorrentes usando informações públicas quando solicitado
+kind: TaskDialog
+modelDisplayName: Charlie
+modelDescription: Ajuda os usuários a responder perguntas sobre produtos usando conteúdo do SharePoint e a realizar comparações de mercado ou concorrentes usando informações públicas quando solicitado
+action:
+  kind: InvokeConnectedAgentTaskAction
+  botSchemaName: mmap_Charlie
+  historyType:
+    kind: ConversationHistory

@@ -1,0 +1,7 @@
+﻿connectionReferences:
+  - connectionReferenceLogicalName: mmap_Bill.shared_azureagentservice.3e66970e5c2446b4884954c5263e4668
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_azureagentservice
+  - connectionReferenceLogicalName: mmap_Bill.shared_fabricdataagent.108380e8398a475ebfb18cc9b42d0799
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_fabricdataagent
+  - connectionReferenceLogicalName: mmap_Bill.shared_office365.5d06df2bf226420d8aa75cda3322eaac
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_office365

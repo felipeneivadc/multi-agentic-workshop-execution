@@ -1,0 +1,14 @@
+mcs.metadata:
+  componentName: Office 365 Outlook - Email Management MCP Server (deprecated)
+kind: TaskDialog
+modelDisplayName: Email Management MCP Server (deprecated)
+modelDescription: Este servidor MCP gerencia mensagens de email da sua conta do Office 365
+action:
+  kind: InvokeExternalAgentTaskAction
+  connectionReference: mmap_Bill.shared_office365.5d06df2bf226420d8aa75cda3322eaac
+  connectionProperties:
+    mode: Invoker
+
+  operationDetails:
+    kind: ModelContextProtocolMetadata
+    operationId: mcp_EmailsManagement

@@ -1,0 +1,23 @@
+mcs.metadata:
+  componentName: Mark
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: artifactId
+    value: 1bfb2d23-f08f-419d-90f8-0d0d385d0c7d
+
+  - kind: ManualTaskInput
+    propertyName: workspaceId
+    value: 622207ac-fcad-4af4-9ff6-1f74a2def360
+
+modelDisplayName: Mark
+modelDescription: Fornece informações detalhadas sobre os pedidos de compra dos clientes
+action:
+  kind: InvokeExternalAgentTaskAction
+  connectionReference: mmap_Bill.shared_fabricdataagent.108380e8398a475ebfb18cc9b42d0799
+  connectionProperties:
+    mode: Invoker
+
+  operationDetails:
+    kind: ModelContextProtocolMetadata
+    operationId: InvokeMCP
