@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: Products
+  description: Esta fonte de conhecimento fornece informações encontradas em Products SharePoint.
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://azurehol3627.sharepoint.com/sites/ProductRepository2/Shared%20Documents/Products
